@@ -1,0 +1,9 @@
+[project]
+name = "my-mcp"
+version = "0.1.0"
+description = "Basic MCP server"
+requires-python = ">=3.10"
+
+dependencies = [
+    "mcp",
+]
