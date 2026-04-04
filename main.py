@@ -1,10 +1,16 @@
 import logging
 import sys
+import os
 from mcp_server import mcp
 
 logging.basicConfig(level=logging.INFO)
 
 if __name__ == "__main__":
-    print("MCP SERVER STARTED", file=sys.stderr)  # stderr is safe for logging
-    print("Working dir: " + __import__('os').getcwd(), file=sys.stderr)
-    mcp.run(transport="stdio")
+    logging.info("MCP SERVER STARTED")
+    logging.info(f"Working dir: {os.getcwd()}")
+
+    try:
+        mcp.run(transport="stdio")
+    except Exception as e:
+        logging.exception("MCP server crashed")
+        raise
