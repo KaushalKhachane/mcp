@@ -9,7 +9,7 @@
   "mcpServers": {
     "demo-mcp": {
       "command": "uv",
-      "args": ["--directory", "C:\\Users\\kaushalk\\Desktop\\my-mcp", "run", "python", "main.py"],
+      "args": ["--directory", "C:\\Users\\khach\\Desktop\\my-mcp", "run", "python", "main.py"],
       "cwd": "C:\\Users\\khach\\Desktop\\my-mcp"
     }
   }
