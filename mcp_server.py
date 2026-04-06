@@ -6,6 +6,9 @@ import json
 import base64
 import ssl
 import os
+from flask import Flask, request
+
+app = Flask(__name__)
 
 # =========================
 # CONFIG
@@ -199,3 +202,39 @@ def tv_open_netflix():
     send_key("KEY_LEFT")
     send_key("KEY_ENTER")
     return "Opened Netflix (layout dependent)"
+
+@app.route("/")
+def home():
+    return """
+    <h1>📺 AI Remote</h1>
+    
+    <button onclick="send('vol_up')">Volume +</button><br><br>
+    <button onclick="send('vol_down')">Volume -</button><br><br>
+    <button onclick="send('mute')">Mute</button><br><br>
+    <button onclick="send('home')">Home</button><br><br>
+
+    <script>
+        function send(cmd) {
+            fetch(`/control?cmd=${cmd}`)
+                .then(res => res.text())
+                .then(data => console.log(data));
+        }
+    </script>
+    """
+
+@app.route("/control")
+def control():
+    cmd = request.args.get("cmd")
+
+    if cmd == "vol_up":
+        tv_volume_up()
+    elif cmd == "vol_down":
+        tv_volume_down()
+    elif cmd == "mute":
+        tv_mute()
+    elif cmd == "home":
+        tv_home()
+
+    return f"Executed: {cmd}"
+
+app.run(host="0.0.0.0", port=5000)
