@@ -53,7 +53,7 @@ def send_key(key):
             data = json.loads(response)
             if "data" in data and "token" in data["data"]:
                 save_token(data["data"]["token"])
-                print("✅ Token saved")
+                print("Token saved")
         except:
             pass
 
